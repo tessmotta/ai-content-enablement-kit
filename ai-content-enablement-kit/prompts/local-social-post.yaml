@@ -1,0 +1,27 @@
+id: local-social-post
+title: Local social post
+version: 1.2
+owner: Content lead
+tier: flex            # locations may use without approval if evals pass
+risk: green
+purpose: >
+  Draft a short social post for one location about a local event, product or
+  staff story. The location owner edits and publishes.
+inputs:
+  location: {required: true, example: "Northline Print & Sign Queen West"}
+  topic: {required: true, example: "Open house on Saturday, February 13"}
+  details: {required: true, example: "Bring a logo and leave with a free sample sign. Coffee provided."}
+  channel: {required: false, default: "instagram"}
+template: |
+  You are writing for {location}, a location of Northline Print & Sign.
+  Write one {channel} post of no more than 60 words about: {topic}.
+  Use only these facts: {details}
+  Voice: plain, friendly, local. Short sentences. At most one exclamation mark.
+  Do not add prices, discounts, dates or claims that are not in the facts above.
+  End with #Northline and at most two other hashtags.
+rubric:
+  max_words: 70
+  must_include: ["{location_short}", "#Northline"]
+  max_exclamations: 1
+  max_hashtags: 3
+  no_unsupported_numbers: true

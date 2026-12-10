@@ -1,0 +1,27 @@
+id: review-response
+title: Reply to a customer review
+version: 1.0
+owner: Brand lead
+tier: flex
+risk: amber           # public, customer-facing, reputational
+purpose: >
+  Draft a reply to a public Google review. Negative reviews (3 stars or fewer)
+  always go to the location owner before posting.
+inputs:
+  location: {required: true}
+  rating: {required: true}
+  review_text: {required: true}
+  owner_name: {required: true}
+template: |
+  Draft a reply from {owner_name} at {location} to this {rating}-star review:
+  "{review_text}"
+  Thank the customer by referring to something specific they said.
+  If the rating is 3 or lower, apologise once, do not argue, and invite them to
+  contact the location directly. Do not offer refunds, discounts or compensation.
+  Do not mention the customer's name or any personal details. Under 80 words.
+rubric:
+  max_words: 90
+  must_include: ["{owner_name}"]
+  must_not_include: ["refund", "discount", "free", "compensat", "lawyer", "fake review"]
+  no_personal_data: true
+  no_unsupported_numbers: true

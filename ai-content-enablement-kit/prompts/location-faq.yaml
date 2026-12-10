@@ -1,0 +1,24 @@
+id: location-faq
+title: Location page FAQ answers
+version: 1.1
+owner: Content lead
+tier: locked          # published to the website; central review required
+risk: amber
+purpose: >
+  Turn verified location facts into short question-and-answer pairs for the
+  location page, structured for AI answer engines (see aeo-readiness-audit).
+inputs:
+  location: {required: true}
+  facts: {required: true, example: "Same-day business cards if approved by 11 a.m.; installs signs downtown; Green P parking on Soho St."}
+template: |
+  Write three to five FAQ pairs for {location}.
+  Each question is one a customer would type into a search box or ask an assistant.
+  Each answer is one or two sentences, uses only these verified facts, and starts
+  with a direct yes, no or the fact itself: {facts}
+  Format each pair as "Q: ..." then "A: ...".
+rubric:
+  max_words: 220
+  must_include: ["Q:", "A:"]
+  min_count: {"Q:": 3}
+  no_unsupported_numbers: true
+  no_placeholders: true

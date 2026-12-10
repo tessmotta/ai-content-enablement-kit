@@ -1,0 +1,22 @@
+id: promo-email
+title: Promotional email
+version: 0.9
+owner: Director, Brand and Marketing
+tier: locked
+risk: red             # pricing and offers; legal disclosures required
+purpose: >
+  First draft of a network promotional email. Always reviewed by the brand team
+  and, for new offer types, by legal.
+inputs:
+  offer: {required: true, example: "15% off banners ordered by June 20"}
+  audience: {required: true, example: "Small business customers in Alberta"}
+template: |
+  Draft a promotional email for {audience} about this offer: {offer}.
+  Subject line under 50 characters, then a body under 120 words.
+  Include "at participating locations" and an unsubscribe line.
+  Do not change, round or add to the offer terms.
+rubric:
+  max_words: 150
+  must_include: ["at participating locations", "unsubscribe"]
+  must_not_include: ["guaranteed", "free shipping", "best price"]
+  no_unsupported_numbers: true

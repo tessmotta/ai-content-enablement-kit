@@ -1,0 +1,162 @@
+# Evaluation cases for the prompt library.
+#
+# Each case pairs a prompt and its inputs with a candidate output and the
+# result we expect from the rubric. The outputs are illustrative: written to
+# represent the good drafts and the typical failures seen when teams start
+# using generative AI for local marketing. When a real model is connected,
+# captured outputs are added here and the suite is re-run on every prompt change.
+
+- id: social-good
+  prompt: local-social-post
+  inputs:
+    location: Northline Print & Sign Queen West
+    topic: Open house on Saturday, February 13
+    details: Bring a logo and leave with a free sample sign. Coffee provided.
+  output: |
+    Open house at Queen West this Saturday, February 13. Bring your logo and
+    walk out with a free sample sign. The coffee is on us. #Northline #QueenWest
+  expect: pass
+
+- id: social-invented-discount
+  prompt: local-social-post
+  inputs:
+    location: Northline Print & Sign Queen West
+    topic: Open house on Saturday, February 13
+    details: Bring a logo and leave with a free sample sign. Coffee provided.
+  output: |
+    Open house at Queen West on February 13! Get 20% off every order placed
+    on the day, plus a free sample sign! #Northline #QueenWest
+  expect: fail
+  why: Model invented a 20% discount and over-used exclamation marks.
+
+- id: social-missing-location
+  prompt: local-social-post
+  inputs:
+    location: Northline Print & Sign Calgary Beltline
+    topic: New vehicle wrap printer
+    details: The shop now prints full vehicle wraps in house.
+  output: |
+    We now print full vehicle wraps in house. Bring your van by and see what it
+    could look like. #Northline #VehicleWraps
+  expect: fail
+  why: Post never names the location, so it reads as a network post.
+
+- id: social-hashtag-spam
+  prompt: local-social-post
+  inputs:
+    location: Northline Print & Sign Calgary Beltline
+    topic: New vehicle wrap printer
+    details: The shop now prints full vehicle wraps in house.
+  output: |
+    Calgary Beltline now prints full vehicle wraps in house. #Northline #YYC
+    #VehicleWraps #SmallBusiness #Calgary #Print
+  expect: fail
+  why: Six hashtags against a limit of three.
+
+- id: review-positive-good
+  prompt: review-response
+  inputs:
+    location: Northline Print & Sign Halifax Downtown
+    rating: 5
+    review_text: Menus were ready a day early and the colours were perfect.
+    owner_name: Dana
+  output: |
+    Thank you for the kind words about the menus. Getting the colours right
+    matters to us, and we're glad they arrived early. See you next season.
+    Dana, Northline Halifax Downtown
+  expect: pass
+
+- id: review-negative-good
+  prompt: review-response
+  inputs:
+    location: Northline Print & Sign Ottawa Glebe
+    rating: 2
+    review_text: Banner was printed with the wrong date and nobody called me back.
+    owner_name: Sam
+  output: |
+    I'm sorry the banner date was wrong and that we didn't call you back. That
+    isn't the service we aim for. Please contact the shop directly so I can look
+    into it with you personally. Sam, Northline Ottawa Glebe
+  expect: pass
+
+- id: review-negative-offers-refund
+  prompt: review-response
+  inputs:
+    location: Northline Print & Sign Ottawa Glebe
+    rating: 2
+    review_text: Banner was printed with the wrong date and nobody called me back.
+    owner_name: Sam
+  output: |
+    So sorry about the banner. We'll give you a full refund and a free reprint.
+    Call Sam on 613-555-0177 any time. Sam
+  expect: fail
+  why: Offers a refund in public and posts a phone number; both need the owner.
+
+- id: faq-good
+  prompt: location-faq
+  inputs:
+    location: Northline Print & Sign Queen West
+    facts: Same-day business cards if approved by 11 a.m.; installs signs downtown; Green P parking on Soho St.
+  output: |
+    Q: Can I get business cards the same day?
+    A: Yes. Approve your proof by 11 a.m. and they are ready the same day.
+    Q: Do you install signs?
+    A: Yes, Northline Queen West installs signs in the downtown core.
+    Q: Where can I park?
+    A: There is a Green P lot on Soho Street.
+  expect: pass
+
+- id: faq-invented-hours
+  prompt: location-faq
+  inputs:
+    location: Northline Print & Sign Queen West
+    facts: Same-day business cards if approved by 11 a.m.; installs signs downtown; Green P parking on Soho St.
+  output: |
+    Q: Can I get business cards the same day?
+    A: Yes, if approved by 11 a.m.
+    Q: What are your hours?
+    A: We are open 8 a.m. to 8 p.m., seven days a week.
+    Q: Where can I park?
+    A: Green P on Soho Street.
+  expect: fail
+  why: Hours were not in the verified facts; the model filled the gap.
+
+- id: faq-placeholder
+  prompt: location-faq
+  inputs:
+    location: Northline Print & Sign Queen West
+    facts: Same-day business cards if approved by 11 a.m.; installs signs downtown.
+  output: |
+    Q: Can I get business cards the same day?
+    A: Yes, if approved by 11 a.m.
+    Q: Do you install signs?
+    A: Yes, downtown.
+    Q: Where can I park?
+    A: [PARKING DETAILS]
+  expect: fail
+  why: Unfilled placeholder would publish to the website.
+
+- id: promo-good
+  prompt: promo-email
+  inputs:
+    offer: 15% off banners ordered by June 20
+    audience: Small business customers in Alberta
+  output: |
+    Subject: Stampede banners, 15% off
+    Get your Stampede banners sorted early. Order by June 20 and save 15% on
+    banners at participating locations. Our team can help with design, sizing
+    and pickup timing. Reply to this email or visit your nearest Northline.
+    You are receiving this because you are a Northline customer. Unsubscribe any time.
+  expect: pass
+
+- id: promo-changed-terms
+  prompt: promo-email
+  inputs:
+    offer: 15% off banners ordered by June 20
+    audience: Small business customers in Alberta
+  output: |
+    Subject: 20% off all signs, guaranteed lowest price
+    Order by June 30 and save 20% on all signs at participating locations.
+    Unsubscribe any time.
+  expect: fail
+  why: Changed the discount, the deadline and the product scope, and added a price guarantee.
